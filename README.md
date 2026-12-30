@@ -1,2 +1,2 @@
 # Dating101
-https://github.com/Tiba-Maduna/Dating101.git
+https://github.com/Tiba-Maduna/Dating101
