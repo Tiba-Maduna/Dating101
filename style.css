@@ -1,0 +1,655 @@
+
+/* MOYA
+   CONNECT BEYOND BORDERS
+   SUNSET GLASS THEME
+   COMPLETE RESPONSIVE STYLESHEET
+*/
+
+
+/* 01. COLOUR VARIABLES */
+
+:root {
+    --primary: #8F123D;
+    --primary-dark: #710D30;
+
+    --white: #FFFFFF;
+    --text: #FFFFFF;
+    --muted: #F5E9EC;
+
+    --border: rgba(255, 255, 255, 0.25);
+    --blush: #FFE0E9;
+
+    --glass: rgba(255, 255, 255, 0.18);
+}
+
+
+/* 02. GLOBAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+
+    background-color: #321526;
+
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(35, 12, 30, 0.25) 0%,
+            rgba(35, 12, 30, 0.45) 45%,
+            rgba(25, 8, 22, 0.78) 100%
+        ),
+        url("https://images.unsplash.com/photo-1744962225409-067121ec6199?auto=format&fit=crop&w=2000&q=85");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    color: var(--white);
+
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+
+/* 03. MAIN SCREEN */
+
+.welcome-screen {
+    min-height: 100vh;
+    min-height: 100svh;
+
+    width: 100%;
+    max-width: 480px;
+
+    margin: auto;
+    padding: 30px 28px;
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+}
+
+
+/* 04. TOP BAR */
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+
+    position: relative;
+    z-index: 20;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #FFB4C8;
+}
+
+
+/* 05. HAMBURGER MENU */
+
+.menu-button {
+    width: 45px;
+    height: 45px;
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 14px;
+
+    background: var(--glass);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 5px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.menu-button:hover {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+.menu-button span {
+    display: block;
+
+    width: 19px;
+    height: 2px;
+
+    background: #FFFFFF;
+
+    border-radius: 5px;
+
+    transition: 0.3s ease;
+}
+
+.menu-button.open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menu-button.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-button.open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+
+/* 06. NAVIGATION MENU */
+
+.navigation {
+    position: absolute;
+
+    top: 88px;
+    right: 28px;
+
+    width: 210px;
+
+    padding: 15px;
+
+    background: rgba(45, 17, 35, 0.95);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 18px;
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(-10px);
+
+    transition: 0.3s ease;
+
+    z-index: 15;
+}
+
+.navigation.active {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+.navigation a {
+    text-decoration: none;
+
+    color: #FFFFFF;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    transition: 0.2s ease;
+}
+
+.navigation a:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFE0E9;
+}
+
+
+/* 07. MAIN CONTENT */
+
+.content {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 65px 0 30px;
+}
+
+
+/* 08. HEART ICON */
+
+.heart-icon {
+    width: 85px;
+    height: 85px;
+
+    border-radius: 25px;
+
+    background: rgba(255, 255, 255, 0.22);
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    margin-bottom: 35px;
+}
+
+.heart-icon svg {
+    width: 43px;
+    height: 43px;
+
+    color: #8F123D;
+}
+
+
+/* 09. WELCOME TEXT */
+
+.welcome-text {
+    width: 100%;
+}
+
+.greeting {
+    font-size: 19px;
+    font-weight: 500;
+
+    color: #FFE0E9;
+
+    margin-bottom: 8px;
+}
+
+.welcome-text h1 {
+    font-size: 30px;
+    font-weight: 700;
+
+    letter-spacing: -1.2px;
+    line-height: 1.4;
+
+    margin-bottom: 20px;
+
+    color: #FFFFFF;
+}
+
+.welcome-text h1 span {
+    color: #FFE0E9;
+}
+
+.description {
+    font-size: 15px;
+    font-weight: 400;
+
+    line-height: 1.9;
+
+    color: #FFF4F6;
+
+    max-width: 310px;
+
+    margin: auto;
+}
+
+
+/* 10. PROCEED, YES AND NO BUTTONS */
+
+.proceed-button,
+.yes-button,
+.no-button {
+    margin-top: 45px;
+
+    width: 100%;
+    max-width: 260px;
+
+    min-height: 62px;
+
+    background: #8F123D;
+    color: #FFFFFF;
+
+    text-decoration: none;
+
+    border-radius: 18px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 23px;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+
+    box-shadow: 0 10px 30px rgba(60, 5, 30, 0.25);
+
+    transition: 0.3s ease;
+
+    cursor: pointer;
+}
+
+.proceed-button:hover,
+.yes-button:hover,
+.no-button:hover {
+    background: #710D30;
+    transform: translateY(-3px);
+}
+
+.arrow {
+    font-size: 25px;
+    transition: 0.3s ease;
+}
+
+.proceed-button:hover .arrow,
+.yes-button:hover .arrow,
+.no-button:hover .arrow {
+    transform: translateX(5px);
+}
+
+.proceed-button:focus-visible,
+.yes-button:focus-visible,
+.no-button:focus-visible,
+.menu-button:focus-visible {
+    outline: 3px solid #FFE0E9;
+    outline-offset: 4px;
+}
+
+
+/* 11. BOTTOM TEXT */
+
+.bottom-text {
+    margin-top: 65px;
+
+    font-size: 12px;
+    font-weight: 400;
+
+    color: #F5E9EC;
+
+    letter-spacing: 0.2px;
+}
+
+
+/* 12. DATE QUESTION SCREEN */
+
+.question-content {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    padding: 40px 24px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.question {
+    width: 100%;
+    max-width: 750px;
+
+    font-size: clamp(28px, 5vw, 46px);
+
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    letter-spacing: -1.2px;
+
+    color: #FFFFFF;
+
+    margin-bottom: 35px;
+}
+
+.question span {
+    color: #FFE0E9;
+}
+
+
+/* 13. QUESTION BUTTON CONTAINER */
+
+.button-container {
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+
+    flex-wrap: wrap;
+}
+
+
+/* 14. YES AND NO BUTTONS */
+
+.yes-button,
+.no-button {
+    width: 250px;
+
+    min-height: 62px;
+
+    margin-top: 0;
+
+    justify-content: center;
+
+    padding: 0 25px;
+}
+
+.yes-button:disabled,
+.no-button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* 15. SMALL MOBILE DEVICES */
+
+@media (max-width: 400px) {
+
+    .welcome-screen {
+        padding: 25px 22px;
+    }
+
+    .welcome-text h1 {
+        font-size: 26px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+
+    .navigation {
+        right: 22px;
+    }
+
+    .question-content {
+        padding: 30px 20px;
+    }
+
+    .question {
+        font-size: 29px;
+        letter-spacing: -0.7px;
+        line-height: 1.45;
+        margin-bottom: 30px;
+    }
+
+    .button-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .yes-button,
+    .no-button {
+        width: 100%;
+        max-width: 280px;
+        min-height: 58px;
+    }
+}
+
+
+/* 16. TABLET DEVICES */
+
+@media (min-width: 401px) and (max-width: 768px) {
+
+    .question-content {
+        padding: 40px 30px;
+    }
+
+    .question {
+        font-size: clamp(32px, 5vw, 40px);
+    }
+
+    .yes-button,
+    .no-button {
+        width: 220px;
+    }
+
+}
+
+
+/* 17. SHORT SCREENS */
+
+@media (max-height: 700px) {
+
+    .content {
+        padding-top: 35px;
+        padding-bottom: 20px;
+    }
+
+    .heart-icon {
+        width: 70px;
+        height: 70px;
+
+        margin-bottom: 25px;
+    }
+
+    .heart-icon svg {
+        width: 35px;
+        height: 35px;
+    }
+
+    .proceed-button,
+    .yes-button,
+    .no-button {
+        margin-top: 0;
+    }
+
+    .bottom-text {
+        margin-top: 35px;
+    }
+
+    .question-content {
+        padding-top: 25px;
+        padding-bottom: 25px;
+    }
+
+    .question {
+        margin-bottom: 25px;
+    }
+
+}
+
+
+/* 18. TABLET AND DESKTOP */
+
+@media (min-width: 600px) {
+
+    .welcome-screen {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+}
+
+
+/* 19. BACKGROUND MOBILE SUPPORT */
+
+@media (max-width: 768px) {
+
+    body {
+        background-attachment: scroll;
+        background-position: center center;
+    }
+
+}
+
+
+/* 20. REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+
+/* NO BUTTON MOVEMENT */
+
+.no-button {
+    transition:
+        left 0.45s ease,
+        top 0.45s ease,
+        background 0.3s ease,
+        transform 0.3s ease;
+
+    z-index: 10;
+}
+
+/* MOBILE BUTTON SUPPORT */
+
+@media (max-width: 600px) {
+
+    .no-button {
+        max-width: 280px;
+        font-size: 14px;
+    }
+
+}
