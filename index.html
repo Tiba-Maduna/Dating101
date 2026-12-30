@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MOYA | Connect Beyond Borders</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="welcome-screen">
+
+        <!-- Side Menu -->
+        <header class="top-bar">
+
+            <a href="#" class="logo">MOYA<span>.</span></a>
+
+            <button class="menu-button" id="menuButton"
+                aria-label="Open menu"
+                aria-expanded="false">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+        </header>
+
+        <!-- Navigation -->
+        <nav class="navigation" id="navigation">
+
+            <a href="#">Home</a>
+            <a href="#">About MOYA</a>
+            <a href="#">How it works</a>
+            <a href="#">Contact</a>
+
+        </nav>
+
+        <!-- Main Content -->
+        <section class="content">
+
+            <div class="heart-icon">
+                <svg viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round">
+
+                    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/>
+
+                </svg>
+            </div>
+
+            <div class="welcome-text">
+
+                <p class="greeting" id="greeting">
+                    Good day,
+                </p>
+
+                <h1>Welcome to <span>MOYA.</span></h1>
+
+                <p class="description">
+                    Discover fancy ,
+                    restaurants, cafes, and bars    
+                    across South Africa.
+                </p>
+
+            </div>
+
+            <a href="home.html" class="proceed-button">
+
+                <span>Proceed</span>
+
+                <span class="arrow">→</span>
+
+            </a>
+
+            <p class="bottom-text">
+                Every date begins somewhere.
+            </p>
+
+        </section>
+
+    </main>
+
+    <script>
+
+        // Dynamic greeting
+
+        function updateGreeting() {
+
+            const currentHour = new Date().getHours();
+
+            let greeting;
+
+            if (currentHour >= 5 && currentHour < 12) {
+
+                greeting = "Good morning,";
+
+            } else if (currentHour >= 12 && currentHour < 16) {
+
+                greeting = "Good afternoon,";
+
+            } else {
+
+                greeting = "Good evening,";
+
+            }
+
+            document.getElementById("greeting").textContent = greeting;
+
+        }
+
+        updateGreeting();
+
+
+        // Hamburger menu
+
+        const menuButton = document.getElementById("menuButton");
+
+        const navigation = document.getElementById("navigation");
+
+        menuButton.addEventListener("click", function () {
+
+            navigation.classList.toggle("active");
+
+            const isOpen = navigation.classList.contains("active");
+
+            menuButton.classList.toggle("open", isOpen);
+
+            menuButton.setAttribute("aria-expanded", isOpen);
+
+        });
+
+    </script>
+
+</body>
+</html>
